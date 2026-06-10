@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Global Speak - Презентация для инвестора | Автор: Илимбеков Жылдызбек</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #eef2f5; display: flex; flex-direction: column; align-items: center; padding: 40px 20px; }
+        .scenario-switch { max-width: 1200px; width: 100%; margin: 0 auto 20px auto; background: white; border-radius: 60px; padding: 8px; display: flex; gap: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); position: sticky; top: 20px; z-index: 100; }
+        .scenario-btn { flex: 1; text-align: center; padding: 14px 24px; border-radius: 50px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; background: #F0F4FA; color: #1E2A5E; }
+        .scenario-btn.active { background: #1E2A5E; color: white; }
+        .scenario-btn.economy.active { background: #2E7D32; }
+        .scenario-btn.premium.active { background: #C96A0F; }
+        .slide { max-width: 1200px; width: 100%; background: white; margin: 30px auto; border-radius: 32px; box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15); overflow: hidden; page-break-after: always; }
+        .slide-content { padding: 48px 56px; }
+        h1 { font-size: 3.2rem; font-weight: 800; background: linear-gradient(135deg, #1E2A5E, #2B3A6B); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 1rem; }
+        .title-xl { font-size: 4rem; font-weight: 800; line-height: 1.2; }
+        h2 { font-size: 1.9rem; font-weight: 700; border-left: 6px solid #F9A826; padding-left: 20px; margin: 0 0 24px 0; color: #1E2A5E; }
+        h3 { font-size: 1.5rem; font-weight: 600; margin: 20px 0 12px 0; color: #2C3E6D; }
+        .badge { display: inline-block; background: #F9A82620; color: #C96A0F; font-weight: 600; padding: 6px 14px; border-radius: 40px; font-size: 0.8rem; margin-bottom: 16px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 24px 0; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+        .stat-card { background: #F8FAFE; border-radius: 24px; padding: 24px; text-align: center; border: 1px solid #EFF2F9; }
+        .stat-number { font-size: 2.5rem; font-weight: 800; color: #F9A826; }
+        .table-wrap { overflow-x: auto; margin: 24px 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        th { background: #1E2A5E; color: white; padding: 12px 10px; text-align: left; }
+        td { padding: 10px 10px; border-bottom: 1px solid #E2E8F0; }
+        .insight-list { list-style: none; padding-left: 0; }
+        .insight-list li { margin-bottom: 12px; padding-left: 24px; position: relative; }
+        .insight-list li:before { content: "▹"; color: #F9A826; font-weight: bold; position: absolute; left: 0; }
+        .flex-stats { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; margin-top: 20px; }
+        .metric { background: white; border-radius: 24px; padding: 20px; flex: 1; border: 1px solid #E9EDF2; text-align: center; }
+        .footnote { font-size: 0.75rem; color: #6C7A8E; margin-top: 24px; border-top: 1px solid #E2E8F0; padding-top: 16px; }
+        .quote { font-size: 1.2rem; font-style: italic; background: #FEF7E6; padding: 20px; border-radius: 32px; margin: 20px 0; }
+        .highlight { background: #F9A82620; padding: 2px 6px; border-radius: 12px; font-weight: 600; }
+        .author-block { display: flex; align-items: center; justify-content: center; gap: 30px; margin: 30px 0; flex-wrap: wrap; }
+        .author-photo { 
+            width: 150px; 
+            height: 150px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 4px solid #F9A826; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15); 
+            background: #eee; 
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .author-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .author-info { text-align: left; max-width: 400px; }
+        .author-info h3 { margin: 0 0 8px 0; color: #1E2A5E; font-size: 2rem; }
+        @media (max-width: 760px) { .slide-content { padding: 28px 20px; } .grid-2, .grid-3 { grid-template-columns: 1fr; } .author-block { flex-direction: column; } }
+        .icon-text { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .icon-text i { font-size: 1.6rem; color: #F9A826; width: 32px; }
+        .negative { color: #D32F2F; font-weight: 700; }
+        .positive { color: #2E7D32; font-weight: 700; }
+        .warning-badge { background: #FFE0B2; color: #E65100; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; display: inline-block; }
+        .scenario-data { display: none; }
+        .scenario-data.active { display: block; }
+    </style>
+</head>
+<body>
+
+<div class="scenario-switch">
+    <div class="scenario-btn economy active" data-scenario="economy">
+        <i class="fas fa-leaf"></i> Экономичный (Bootstrapping)
+    </div>
+    <div class="scenario-btn premium" data-scenario="premium">
+        <i class="fas fa-gem"></i> Дорогой (Premium / Инвесторский)
+    </div>
+</div>
+
+<!-- ==================== СЦЕНАРИЙ 1: ЭКОНОМИЧНЫЙ ==================== -->
+<div id="scenario-economy" class="scenario-data active">
+
+    <!-- 0. COVER + АВТОР -->
+    <div class="slide">
+        <div class="slide-content" style="text-align: center;">
+            <div class="badge" style="background:#2E7D3220; color:#2E7D32;">🔹 ЭКОНОМИЧНЫЙ СЦЕНАРИЙ</div>
+            <h1 class="title-xl">GLOBAL SPEAK</h1>
+            <p style="font-size: 1.5rem; font-weight: 500; margin: 16px 0;">Языковой центр нового поколения</p>
+            <hr style="width: 80px; margin: 24px auto; height: 4px; background: #2E7D32;">
+            <p style="font-size: 1.1rem; color: #3A4A6E;">Бишкек, Кыргызстан | 2026–2029</p>
+            <div class="warning-badge" style="margin-top: 30px; background:#2E7D32; color:white;">💰 Старт: 700 000 сом · Окупаемость: 14–16 мес</div>
+            
+            <div class="author-block">
+                <div class="author-photo">
+                    <img src="jiky.jpeg" alt="Илимбеков Жылдызбек">
+                </div>
+                <div class="author-info">
+                    <h3>Илимбеков Жылдызбек</h3>
+                    <p style="font-size: 1.1rem; color: #1E2A5E; font-weight: 500;">Основатель и автор идеи проекта</p>
+                    <p style="color: #4A5A7A;">Опыт в EdTech и управлении проектами. Создатель методики «Speaking-first с AI-поддержкой».</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. ПРОЕКТ & КЛЮЧЕВАЯ ИДЕЯ -->
+    <div class="slide">
+        <div class="slide-content">
+            <div class="badge">Новое поколение</div>
+            <h2>Проект & Ключевая идея</h2>
+            <div class="grid-2">
+                <div>
+                    <p><strong>Global Speak</strong> — современный языковой центр в Бишкеке, объединяющий офлайн, онлайн, подготовку к IELTS/HSK и community-модель.</p>
+                    <ul class="insight-list" style="margin-top: 20px;">
+                        <li>English · IELTS · Chinese (Mandarin) · Turkish · Kyrgyz · Corporate English</li>
+                        <li>Speaking-first методика</li>
+                        <li>TikTok-first маркетинг</li>
+                        <li>AI-assisted learning & гибрид</li>
+                    </ul>
+                </div>
+                <div class="quote" style="margin-top:0">
+                    <i class="fas fa-lightbulb" style="color:#F9A826; margin-right: 8px;"></i> «Большинство школ продают уроки. Global Speak продаёт <strong>результат + экосистему + комьюнити</strong>»
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. АНАЛИЗ РЫНКА БИШКЕК -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Анализ рынка Бишкек</h2>
+            <p>Спрос на языки растёт благодаря IT-сектору, трудовой миграции, международному образованию.</p>
+            <div class="grid-3" style="margin: 28px 0;">
+                <div class="stat-card"><i class="fas fa-language"></i><div class="stat-number">English</div><div>база для IT и работы</div></div>
+                <div class="stat-card"><i class="fas fa-graduation-cap"></i><div class="stat-number">IELTS</div><div>один из самых прибыльных сегментов</div></div>
+                <div class="stat-card"><i class="fas fa-dragon"></i><div class="stat-number">Chinese (HSK)</div><div>взрывной рост +50% год</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. КЛЮЧЕВЫЕ ВЫВОДЫ РЫНКА -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Ключевые выводы рынка</h2>
+            <div class="quote" style="background:#E8F5E9;">
+                📊 <strong>Главный вывод:</strong> Рынок English A1–B1 перенасыщен, но <span class="highlight">IELTS, Chinese (HSK), Speaking Clubs, Hybrid learning — голубые океаны</span> с высоким спросом и низкой конкуренцией.
+            </div>
+            <div class="grid-2" style="margin-top:20px;">
+                <div><i class="fas fa-chart-line"></i> <strong>Рост рынка:</strong> 15-20% год</div>
+                <div><i class="fas fa-users"></i> <strong>Целевая аудитория:</strong> 50 000+ потенциальных студентов в Бишкеке</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. ПРОБЛЕМА РЫНКА -->
+    <div class="slide">
+        <div class="slide-content">
+            <div class="badge">Почему сейчас?</div>
+            <h2>Проблема рынка</h2>
+            <ul class="insight-list">
+                <li><strong>Низкий retention</strong> — студенты уходят через 2-3 месяца</li>
+                <li><strong>Устаревший grammar-heavy подход</strong> — не учат говорить</li>
+                <li><strong>Слабый digital/TikTok маркетинг</strong> — школы не используют современные каналы</li>
+                <li><strong>Отсутствие гибридной модели</strong> — либо офлайн, либо онлайн</li>
+                <li><strong>Нет community экосистемы</strong> — студенты не вовлечены после уроков</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 5. РЕШЕНИЕ GLOBAL SPEAK -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Решение Global Speak</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>✅ Наш подход</h3>
+                    <ul class="insight-list">
+                        <li>Speaking-first & практика жизни</li>
+                        <li>Community экосистема (movie nights, speaking clubs, клубы по интересам)</li>
+                        <li>AI speaking practice + адаптивные ДЗ</li>
+                        <li>Гибрид: офлайн + онлайн + Telegram ecosystem</li>
+                        <li>Personal branding преподавателей в TikTok</li>
+                    </ul>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">70%+</div>
+                    <strong>целевой retention</strong>
+                    <div class="footnote">через community и speaking-first</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ГЛАВНАЯ СТРАТЕГИЯ -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Главная стратегия</h2>
+            <div class="grid-2">
+                <div class="stat-card">
+                    <i class="fas fa-star" style="font-size: 2rem; color:#F9A826;"></i>
+                    <div class="stat-number">Качество → Отзывы → Сарафан</div>
+                    <div>Первый год — заработать имя и получить отличные отзывы</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-chart-simple"></i>
+                    <div class="stat-number">Community first</div>
+                    <div>Экосистема, которая удерживает студентов</div>
+                </div>
+            </div>
+            <p style="margin-top:20px;"><strong>Ключевой принцип:</strong> Не платим за привлечение — работаем через сарафанное радио и отзывы. Весь бюджет маркетинга — на качественный таргет в первый месяц для стартового импульса.</p>
+        </div>
+    </div>
+
+    <!-- 7. САМЫЕ ВАЖНЫЕ KPI -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Самые важные KPI</h2>
+            <div class="grid-3">
+                <div class="stat-card"><div class="stat-number">70%+</div>Retention (6+ месяцев)</div>
+                <div class="stat-card"><div class="stat-number">4.8+</div>Средний рейтинг отзывов</div>
+                <div class="stat-card"><div class="stat-number">40%</div>Доля сарафанного радио</div>
+            </div>
+            <div class="grid-3" style="margin-top:20px;">
+                <div class="stat-card"><div class="stat-number">100</div>Студентов к концу года</div>
+                <div class="stat-card"><div class="stat-number">3 500 сом</div>Средний чек</div>
+                <div class="stat-card"><div class="stat-number">14-16 мес</div>Окупаемость</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. КОНКУРЕНТНОЕ ПРЕИМУЩЕСТВО GLOBAL SPEAK -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Конкурентное преимущество Global Speak</h2>
+            <div class="grid-2">
+                <div>
+                    <ul class="insight-list">
+                        <li><strong>Speaking-first методика</strong> — студенты начинают говорить с 1-го урока</li>
+                        <li><strong>Community экосистема</strong> — speaking clubs, movie nights, разговорные клубы бесплатно</li>
+                        <li><strong>AI-assisted learning</strong> — персонализированные домашние задания</li>
+                        <li><strong>Гибридный формат</strong> — офлайн + онлайн в одной подписке</li>
+                        <li><strong>Китайское направление</strong> — растущий рынок с низкой конкуренцией</li>
+                    </ul>
+                </div>
+                <div class="quote">
+                    <i class="fas fa-trophy"></i> <strong>Уникальное преимущество:</strong><br>
+                    Мы не продаём уроки. Мы продаём результат + экосистему + комьюнити.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9. ЦЕЛЕВАЯ АУДИТОРИЯ -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Целевая аудитория</h2>
+            <div class="grid-2">
+                <div>
+                    <div class="icon-text"><i class="fas fa-users"></i> <strong>Primary 16–30 лет (70%)</strong></div>
+                    <p>школьники, студенты, IT-специалисты, молодые специалисты, релокация.</p>
+                    <div class="icon-text" style="margin-top: 20px;"><i class="fas fa-building"></i> <strong>Corporate clients (20%)</strong></div>
+                    <p>IT-компании, логистика, торговые фирмы.</p>
+                    <div class="icon-text" style="margin-top: 20px;"><i class="fas fa-globe"></i> <strong>Подготовка к экзаменам (10%)</strong></div>
+                    <p>IELTS, HSK, международные сертификаты.</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">50 000+</div>
+                    <strong>потенциальных студентов в Бишкеке</strong>
+                    <div class="footnote">Источник: аналитика рынка EdTech КР</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10. КЛАССЫ И ВМЕСТИМОСТЬ (ЭКОНОМ) -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Инфраструктура: классы и вместимость</h2>
+            <div class="grid-2">
+                <div>
+                    <div class="stat-card">
+                        <div class="stat-number">4</div>
+                        <strong>учебных класса</strong>
+                        <div class="footnote">от 8 до 14 студентов в группе</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="stat-card">
+                        <div class="stat-number">40-50</div>
+                        <strong>максимальная вместимость (одновременно)</strong>
+                        <div class="footnote">Заполняемость 70% в пиковые часы</div>
+                    </div>
+                </div>
+            </div>
+            <ul class="insight-list" style="margin-top: 20px;">
+                <li><strong>Зона ресепшн и коворкинг</strong> — 20 м² для speaking clubs и ожидания</li>
+                <li><strong>4 класса:</strong> 1 большой (14 мест), 3 средних (по 8-10 мест)</li>
+                <li><strong>Гибкое расписание</strong> — утренние, дневные, вечерние группы</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 11. ЦЕНЫ (эконом) -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>💰 Стоимость обучения (эконом)</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Формат обучения</th><th>Цена (сом/мес)</th><th>Примечание</th></tr></thead>
+                    <tbody>
+                        <tr style="background:#E8F5E9;"><td>Стандартная группа (3 раза в неделю)</td><td><strong>3 000 – 4 500</strong></td><td>Средняя 3 500 сом</td></tr>
+                        <tr style="background:#E8F5E9;"><td>Интенсивный курс (5-6 раз в неделю)</td><td><strong>5 000 – 6 500</strong></td><td>Для IELTS/HSK</td></tr>
+                        <tr style="background:#E8F5E9;"><td>Индивидуальные занятия</td><td><strong>800 – 1 000 сом/час</strong></td><td>Средняя 900 сом/час</td></tr>
+                        <tr style="background:#E8F5E9;"><td>Speaking Club</td><td><strong>500 – 1 000</strong></td><td>Инструмент воронки</td></tr>
+                        <tr style="background:#E8F5E9;"><td>Corporate English</td><td><strong>от 15 000/группа</strong></td><td>B2B сегмент</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 12. BREAK-EVEN ANALYSIS -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Break-even Analysis</h2>
+            <div class="grid-2">
+                <div class="stat-card">
+                    <div class="stat-number">65</div>
+                    <strong>студентов для безубыточности</strong>
+                    <div class="footnote">225 000 сом расходов ÷ 3 500 сом средний чек</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">6</div>
+                    <strong>месяц выхода в плюс</strong>
+                </div>
+            </div>
+            <div class="quote" style="margin-top:20px;">
+                📈 После 65 студентов каждый новый студент приносит чистую прибыль.<br>
+                При 100 студентах → чистая прибыль ≈ 125 000 сом/мес.
+            </div>
+        </div>
+    </div>
+
+    <!-- 13. ЕЖЕМЕСЯЧНЫЕ РАСХОДЫ (эконом) -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>📆 Ежемесячные расходы (эконом)</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Статья</th><th>Сумма (сом)</th><th>Примечание</th></tr></thead>
+                    <tbody>
+                        <tr><td>Аренда (80-100 м²)</td><td><strong>80 000</strong></td><td>Спальный район, проходное место</td></tr>
+                        <tr><td>Преподаватели (почасовая)</td><td><strong>80 000 – 100 000</strong></td><td>800 сом/час · 100-120 часов/мес</td></tr>
+                        <tr><td>Администратор</td><td><strong>28 000 + бонусы</strong></td><td>1 человек</td></tr>
+                        <tr><td>Маркетолог (таргет + контент)</td><td><strong>30 000</strong></td><td>Нормальный таргет с запуска</td></tr>
+                        <tr><td>Коммунальные + интернет</td><td><strong>20 000</strong></td><td></td></tr>
+                        <tr><td>Патент + налоги</td><td><strong>10 000</strong></td><td></td></tr>
+                        <tr><td>Канцелярия, расходники</td><td><strong>10 000</strong></td><td></td></tr>
+                        <tr style="background:#E8F5E9;"><td><strong>ИТОГО В МЕСЯЦ</strong></td><td><strong>258 000 – 278 000 сом</strong></td><td>≈ 270 000 сом</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="footnote">* Директор без ЗП первые 6-12 месяцев · Преподаватели 800 сом/час (рыночная ставка)</div>
+        </div>
+    </div>
+
+    <!-- 14. СТАРТОВЫЕ ИНВЕСТИЦИИ (эконом) -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>💰 Стартовые инвестиции</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Статья</th><th>Сумма (сом)</th></tr></thead>
+                    <tbody>
+                        <tr><td>Аренда + депозит (1+1)</td><td>160 000</td></tr>
+                        <tr><td>Косметический ремонт</td><td>100 000</td></tr>
+                        <tr><td>Мебель (б/у)</td><td>70 000</td></tr>
+                        <tr><td>Оборудование (ТВ, доски, проектор)</td><td>60 000</td></tr>
+                        <tr><td>Маркетинг (таргет + запуск)</td><td>60 000</td></tr>
+                        <tr><td>Регистрация + патент</td><td>10 000</td></tr>
+                        <tr><td>Резерв (2 месяца расходов)</td><td>240 000</td></tr>
+                        <tr style="background:#E8F5E9;"><td><strong>ИТОГО CAPEX</strong></td><td><strong>700 000 сом</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 15. 📈 ПОМЕСЯЧНЫЙ P&L — 1-Й ГОД -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>📈 Помесячный P&L — 1-й год</h2>
+            <div class="table-wrap">
+                <table style="font-size:0.7rem;">
+                    <thead><tr><th>Месяц</th><th>Студентов</th><th>Выручка</th><th>Расходы</th><th>Чистая прибыль</th><th>Cash flow (накопл.)</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>12</td><td>42 000</td><td>270 000</td><td class="negative">-228 000</td><td class="negative">-928 000</td></tr>
+                        <tr><td>2</td><td>20</td><td>70 000</td><td>270 000</td><td class="negative">-200 000</td><td class="negative">-1 128 000</td></tr>
+                        <tr><td>3</td><td>30</td><td>105 000</td><td>275 000</td><td class="negative">-170 000</td><td class="negative">-1 298 000</td></tr>
+                        <tr><td>4</td><td>42</td><td>147 000</td><td>275 000</td><td class="negative">-128 000</td><td class="negative">-1 426 000</td></tr>
+                        <tr><td>5</td><td>55</td><td>192 500</td><td>275 000</td><td class="negative">-82 500</td><td class="negative">-1 508 500</td></tr>
+                        <tr><td>6</td><td>65</td><td>227 500</td><td>280 000</td><td class="negative">-52 500</td><td class="negative">-1 561 000</td></tr>
+                        <tr style="background:#E8F5E9;"><td>7</td><td>75</td><td>262 500</td><td>280 000</td><td class="negative">-17 500</td><td class="negative">-1 578 500</td></tr>
+                        <tr><td>8</td><td>85</td><td>297 500</td><td>280 000</td><td class="positive">+17 500</td><td class="negative">-1 561 000</td></tr>
+                        <tr><td>9</td><td>92</td><td>322 000</td><td>285 000</td><td class="positive">+37 000</td><td class="negative">-1 524 000</td></tr>
+                        <tr><td>10</td><td>96</td><td>336 000</td><td>285 000</td><td class="positive">+51 000</td><td class="negative">-1 473 000</td></tr>
+                        <tr><td>11</td><td>99</td><td>346 500</td><td>290 000</td><td class="positive">+56 500</td><td class="negative">-1 416 500</td></tr>
+                        <tr><td>12</td><td>100</td><td>350 000</td><td>290 000</td><td class="positive">+60 000</td><td class="negative">-1 356 500</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="footnote">✅ Точка безубыточности — месяц 7-8 · Пик кассового разрыва -1,58 млн сом · Окупаемость 14–16 мес</div>
+        </div>
+    </div>
+
+    <!-- 16. ФИНАНСОВЫЙ ПРОГНОЗ 2026–2029 -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Финансовый прогноз 2026–2029</h2>
+            <div class="grid-3">
+                <div class="stat-card"><div class="stat-number">Год 1</div>Студенты 100<br>Выручка ~3,5 млн<br>Убыток -0,8 млн</div>
+                <div class="stat-card"><div class="stat-number">Год 2</div>Студенты 130–150<br>Выручка 550–650 тыс/мес<br>Прибыль 150–200 тыс/мес</div>
+                <div class="stat-card"><div class="stat-number">Год 3</div>Студенты 180–220<br>Выручка 750–900 тыс/мес<br>Прибыль 300–400 тыс/мес</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 17. SWOT ANALYSIS -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>SWOT Analysis</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>Сильные стороны (S)</h3>
+                    <ul><li>Низкий порог входа (700K сом)</li><li>Speaking-first методика</li><li>Community экосистема</li><li>Высокий retention через клубы</li></ul>
+                    <h3>Возможности (O)</h3>
+                    <ul><li>Китайское направление (HSK)</li><li>Корпоративные клиенты</li><li>Онлайн-школа</li></ul>
+                </div>
+                <div>
+                    <h3>Слабые стороны (W)</h3>
+                    <ul><li>Новый бренд</li><li>Зависимость от 2-3 преподавателей</li></ul>
+                    <h3>Угрозы (T)</h3>
+                    <ul><li>Экономический кризис</li><li>Конкуренция</li><li>Рост аренды</li></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 18. PEST ANALYSIS -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>PEST Analysis</h2>
+            <div class="grid-2">
+                <div>
+                    <div class="icon-text"><i class="fas fa-landmark"></i> <strong>Политические (P)</strong></div>
+                    <p>Поддержка образования, госпрограммы изучения языков</p>
+                    <div class="icon-text"><i class="fas fa-chart-line"></i> <strong>Экономические (E)</strong></div>
+                    <p>Рост спроса на языки из-за IT-сектора и трудовой миграции</p>
+                </div>
+                <div>
+                    <div class="icon-text"><i class="fas fa-users"></i> <strong>Социальные (S)</strong></div>
+                    <p>Тренд на международную карьеру, релокацию, изучение Chinese</p>
+                    <div class="icon-text"><i class="fas fa-microchip"></i> <strong>Технологические (T)</strong></div>
+                    <p>AI для обучения, TikTok как канал привлечения, гибридные форматы</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 19. МАРКЕТИНГОВАЯ СТРАТЕГИЯ -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Маркетинговая стратегия</h2>
+            <div class="grid-2">
+                <div>
+                    <div class="icon-text"><i class="fab fa-tiktok"></i> <strong>TikTok-first</strong></div>
+                    <p>Mini-уроки, IELTS лайфхаки, Chinese phrases, teacher personalities → виральный охват.</p>
+                    <div class="icon-text"><i class="fab fa-instagram"></i> <strong>Instagram + таргет</strong></div>
+                    <p>Student success stories, speaking challenges, lifestyle content. <strong>Таргет с первого месяца — бюджет 30 000 сом.</strong></p>
+                </div>
+                <div>
+                    <div class="icon-text"><i class="fab fa-telegram"></i> <strong>Telegram ecosystem</strong></div>
+                    <p>Speaking club, материалы, анонсы, комьюнити. Бесплатный контент для удержания.</p>
+                    <div class="icon-text"><i class="fas fa-gift"></i> <strong>Referral system (сарафан)</strong></div>
+                    <p>Скидка 20% за приведённого друга. <strong>Основной канал после первого месяца — сарафанное радио и отзывы.</strong></p>
+                </div>
+            </div>
+            <div class="quote" style="margin-top:20px;">
+                📢 <strong>Важно:</strong> Первый год работаем на имя и отличные отзывы. Сарафанное радио — главный канал привлечения после стартового импульса.
+            </div>
+        </div>
+    </div>
+
+    <!-- 20. ОСНОВНЫЕ РИСКИ И ИХ МИНИМИЗАЦИЯ -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Основные риски и их минимизация</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>⚠️ Риск</h3>
+                    <ul class="insight-list">
+                        <li>Медленный набор студентов</li>
+                        <li>Текучесть преподавателей</li>
+                        <li>Низкий retention</li>
+                        <li>Недостаток финансирования</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>✅ Минимизация</h3>
+                    <ul class="insight-list">
+                        <li>Агрессивный TikTok + таргет с запуска</li>
+                        <li>Ставка 800 сом/час + бонусы за результат</li>
+                        <li>Community экосистема (клубы, события)</li>
+                        <li>Резерв 240K + эконом-расходы</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 21. ИНВЕСТИЦИОННАЯ ПРИВЛЕКАТЕЛЬНОСТЬ -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Инвестиционная привлекательность</h2>
+            <div class="grid-2">
+                <div class="stat-card">
+                    <div class="stat-number">14–16</div>
+                    <strong>месяцев окупаемость</strong>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3.5x</div>
+                    <strong>ROI за 3 года</strong>
+                </div>
+            </div>
+            <ul class="insight-list" style="margin-top:20px;">
+                <li>Низкий порог входа — <strong>700 000 сом</strong></li>
+                <li>Быстрая окупаемость — <strong>14-16 месяцев</strong></li>
+                <li>Высокая маржинальность — <strong>40-50% после выхода на плато</strong></li>
+                <li>Масштабируемость — онлайн-школа, франшиза, второй филиал</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 22. СТРАТЕГИЯ РОСТА НА 3 ГОДА -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Стратегия роста на 3 года</h2>
+            <div class="grid-3">
+                <div class="stat-card"><strong>Year 1</strong><br>✅ 100 студентов<br>✅ Выход в прибыль на 7-8 месяц<br>✅ Отличные отзывы (4.8+)<br>✅ Сарафанное радио 40%+</div>
+                <div class="stat-card"><strong>Year 2</strong><br>✅ Онлайн-платформа<br>✅ Корпоративные клиенты<br>✅ Прибыль 150-200K/мес<br>✅ 150 студентов</div>
+                <div class="stat-card"><strong>Year 3</strong><br>✅ Второй филиал<br>✅ Франшиза / партнёрство<br>✅ Прибыль 300-400K/мес<br>✅ 200+ студентов</div>
+            </div>
+            <div class="quote" style="text-align:center; margin-top:24px;">
+                🌍 <strong>Global Speak (эконом)</strong> — старт 700 000 сом, окупаемость 14-16 месяцев.<br>
+                Первый год работаем на <strong>имя и отличные отзывы</strong>. Сарафанное радио — главный канал.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== СЦЕНАРИЙ 2: PREMIUM ==================== -->
+<div id="scenario-premium" class="scenario-data">
+
+    <!-- 0. COVER PREMIUM -->
+    <div class="slide">
+        <div class="slide-content" style="text-align: center;">
+            <div class="badge" style="background:#C96A0F20; color:#C96A0F;">🔸 PREMIUM СЦЕНАРИЙ</div>
+            <h1 class="title-xl">GLOBAL SPEAK</h1>
+            <p style="font-size: 1.5rem; font-weight: 500; margin: 16px 0;">Языковой центр · Премиум-позиционирование</p>
+            <hr style="width: 80px; margin: 24px auto; height: 4px; background: #C96A0F;">
+            <div class="warning-badge" style="margin-top: 30px; background:#C96A0F; color:white;">💰 Старт: 1 800 000 сом · Окупаемость: 18–22 мес</div>
+            
+            <div class="author-block">
+                <div class="author-photo">
+                    <img src="file:///H:/jiky.jpeg" alt="Илимбеков Жылдызбек">
+                </div>
+                <div class="author-info">
+                    <h3>Илимбеков Жылдызбек</h3>
+                    <p style="font-size: 1.1rem; color: #1E2A5E; font-weight: 500;">Основатель и автор идеи проекта</p>
+                    <p style="color: #4A5A7A;">Опыт в EdTech и управлении проектами. Создатель методики «Speaking-first с AI-поддержкой».</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. ПРОЕКТ & КЛЮЧЕВАЯ ИДЕЯ -->
+    <div class="slide">
+        <div class="slide-content">
+            <div class="badge">Премиум-сегмент</div>
+            <h2>Проект & Ключевая идея</h2>
+            <div class="grid-2">
+                <div>
+                    <p><strong>Global Speak Premium</strong> — современный языковой центр с полным спектром услуг, AI-платформой и профессиональной командой.</p>
+                    <ul class="insight-list">
+                        <li>English · IELTS · Chinese · Corporate · Speaking Clubs</li>
+                        <li>Speaking-first методика</li>
+                        <li>Профессиональная SMM-команда (2 человека)</li>
+                        <li>AI-assisted learning & собственная платформа</li>
+                    </ul>
+                </div>
+                <div class="quote">«Продаём результат + экосистему + комьюнити + премиум-сервис»</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. АНАЛИЗ РЫНКА БИШКЕК -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Анализ рынка Бишкек</h2>
+            <div class="grid-3">
+                <div class="stat-card"><div class="stat-number">English</div>база для IT</div>
+                <div class="stat-card"><div class="stat-number">IELTS</div>прибыльный сегмент</div>
+                <div class="stat-card"><div class="stat-number">Chinese</div>взрывной рост</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. КЛЮЧЕВЫЕ ВЫВОДЫ РЫНКА -->
+    <div class="slide">
+        <div class="slide-content">
+            <div class="quote">📊 <strong>Вывод:</strong> Премиум-сегмент IELTS и Chinese — голубой океан с высокой платёжеспособной аудиторией.</div>
+        </div>
+    </div>
+
+    <!-- 4. ПРОБЛЕМА РЫНКА -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Проблема рынка</h2>
+            <ul class="insight-list">
+                <li>Низкий retention (2-3 месяца)</li>
+                <li>Grammar-heavy подход, студенты не говорят</li>
+                <li>Слабый digital-маркетинг</li>
+                <li>Нет премиум-сервиса и community</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 5. РЕШЕНИЕ GLOBAL SPEAK -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Решение Global Speak</h2>
+            <div class="grid-2">
+                <div><ul class="insight-list"><li>Speaking-first методика</li><li>Community экосистема</li><li>Профессиональный SMM</li><li>AI-платформа</li><li>Премиум-сервис</li></ul></div>
+                <div class="stat-card"><div class="stat-number">75%+</div>целевой retention</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ГЛАВНАЯ СТРАТЕГИЯ -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Главная стратегия</h2>
+            <div class="grid-2">
+                <div class="stat-card"><div class="stat-number">Качество → Бренд → Масштаб</div><div>Первый год — премиум-позиционирование и отзывы</div></div>
+                <div class="stat-card"><div class="stat-number">Community first</div><div>Экосистема для удержания</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. САМЫЕ ВАЖНЫЕ KPI -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Самые важные KPI</h2>
+            <div class="grid-3">
+                <div class="stat-card"><div class="stat-number">75%+</div>Retention</div>
+                <div class="stat-card"><div class="stat-number">5 500 сом</div>Средний чек</div>
+                <div class="stat-card"><div class="stat-number">120</div>Студентов к концу года</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. КОНКУРЕНТНОЕ ПРЕИМУЩЕСТВО -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Конкурентное преимущество</h2>
+            <ul class="insight-list">
+                <li>Премиум-сервис и индивидуальный подход</li>
+                <li>Профессиональная SMM-команда</li>
+                <li>AI-платформа для обучения</li>
+                <li>Китайское направление с носителями</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 9. ЦЕЛЕВАЯ АУДИТОРИЯ -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Целевая аудитория</h2>
+            <div class="grid-2">
+                <div><p><strong>Primary:</strong> IT-специалисты, студенты, релокация (20-35 лет, доход выше среднего)</p></div>
+                <div><p><strong>Corporate:</strong> Крупные компании, IT-фирмы, логистика</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10. КЛАССЫ И ВМЕСТИМОСТЬ (PREMIUM) -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Инфраструктура: классы и вместимость</h2>
+            <div class="grid-2">
+                <div>
+                    <div class="stat-card">
+                        <div class="stat-number">6</div>
+                        <strong>учебных классов</strong>
+                        <div class="footnote">от 10 до 18 студентов в группе</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="stat-card">
+                        <div class="stat-number">80-100</div>
+                        <strong>максимальная вместимость (одновременно)</strong>
+                        <div class="footnote">Заполняемость 75% в пиковые часы</div>
+                    </div>
+                </div>
+            </div>
+            <ul class="insight-list" style="margin-top: 20px;">
+                <li><strong>Зона ресепшн, коворкинг, переговорная</strong> — 60 м² для комьюнити-мероприятий</li>
+                <li><strong>6 классов:</strong> 2 больших (18 мест), 4 средних (10-12 мест)</li>
+                <li><strong>Студия для записи контента</strong> — TikTok/Instagram продакшн</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 11. ЦЕНЫ PREMIUM -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>💰 Стоимость обучения (Premium)</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Формат</th><th>Цена (сом/мес)</th></tr></thead>
+                    <tbody>
+                        <tr><td>Стандартная группа (3 р/нед)</td><td><strong>4 500 – 5 500</strong></td></tr>
+                        <tr><td>Интенсив (IELTS/HSK)</td><td><strong>7 000 – 9 000</strong></td></tr>
+                        <tr><td>Индивидуальные занятия</td><td><strong>1 000 – 1 200 сом/час</strong></td></tr>
+                        <tr><td>Corporate English</td><td><strong>от 25 000/группа</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 12. BREAK-EVEN ANALYSIS PREMIUM -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Break-even Analysis</h2>
+            <div class="grid-2">
+                <div class="stat-card"><div class="stat-number">98</div>студентов для безубыточности</div>
+                <div class="stat-card"><div class="stat-number">9</div>месяц выхода в плюс</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 13. ЕЖЕМЕСЯЧНЫЕ РАСХОДЫ PREMIUM -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>📆 Ежемесячные расходы (Premium)</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Статья</th><th>Сумма (сом)</th></tr></thead>
+                    <tbody>
+                        <tr><td>Аренда (140 м², центр)</td><td><strong>140 000</strong></td></tr>
+                        <tr><td>Преподаватели (почасовая, 6-8 чел)</td><td><strong>180 000 – 250 000</strong> (800-1000 сом/час) </td></tr>
+                        <tr><td>Администратор + бонусы</td><td><strong>35 000</strong> </td></tr>
+                        <tr><td>SMM-команда (2 человека)</td><td><strong>70 000</strong> </td></tr>
+                        <tr><td>Маркетинг (таргет + продакшн)</td><td><strong>80 000</strong> </td></tr>
+                        <tr><td>Коммунальные + интернет</td><td><strong>30 000</strong> </td></tr>
+                        <tr><td>Налоги</td><td><strong>20 000</strong> </td></tr>
+                        <tr><td>Канцелярия, расходники</td><td><strong>15 000</strong> </td></tr>
+                        <tr style="background:#FFF3E0;"><td><strong>ИТОГО В МЕСЯЦ</strong></td><td><strong>570 000 – 640 000 сом</strong> </td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="footnote">* Директор без ЗП первые 6-12 месяцев</div>
+        </div>
+    </div>
+
+    <!-- 14. СТАРТОВЫЕ ИНВЕСТИЦИИ PREMIUM -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>💰 Стартовые инвестиции (Premium)</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Статья</th><th>Сумма (сом)</th></tr></thead>
+                    <tbody>
+                        <tr><td>Аренда + депозит (2+1)</td><td>420 000</td></tr>
+                        <tr><td>Ремонт + дизайн</td><td>350 000</td></tr>
+                        <tr><td>Мебель & оснащение</td><td>250 000</td></tr>
+                        <tr><td>IT-оборудование</td><td>300 000</td></tr>
+                        <tr><td>Маркетинг (запуск + брендинг)</td><td>200 000</td></tr>
+                        <tr><td>CRM + платформа</td><td>80 000</td></tr>
+                        <tr><td>Резервный фонд</td><td>200 000</td></tr>
+                        <tr style="background:#FFF3E0;"><td><strong>ИТОГО CAPEX</strong></td><td><strong>1 800 000 сом</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 15. ФИНАНСОВЫЙ ПРОГНОЗ PREMIUM -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Финансовый прогноз 2026–2029</h2>
+            <div class="grid-3">
+                <div class="stat-card"><div class="stat-number">Год 1</div>Студенты 100<br>Убыток -1,5 млн</div>
+                <div class="stat-card"><div class="stat-number">Год 2</div>Студенты 150-170<br>Прибыль 300-400 тыс/мес</div>
+                <div class="stat-card"><div class="stat-number">Год 3</div>Студенты 220-260<br>Прибыль 700-900 тыс/мес</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 16. SWOT + PEST -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>SWOT & PEST Analysis</h2>
+            <div class="grid-2">
+                <div><h3>Сильные стороны</h3><ul><li>Профессиональная SMM-команда</li><li>Высокий средний чек</li><li>Премиум-сервис</li></ul></div>
+                <div><h3>Возможности</h3><ul><li>Франшиза</li><li>Выход на рынки Казахстана</li></ul></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 17. МАРКЕТИНГОВАЯ СТРАТЕГИЯ PREMIUM -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Маркетинговая стратегия</h2>
+            <div class="grid-2">
+                <div><div class="icon-text"><i class="fab fa-tiktok"></i> TikTok-продакшн</div><p>Ежедневный контент, виральные ролики</p></div>
+                <div><div class="icon-text"><i class="fab fa-instagram"></i> Instagram-таргет</div><p>Бюджет 50-60K/мес</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 18. ОСНОВНЫЕ РИСКИ -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Основные риски</h2>
+            <ul><li>Высокая потребность в финансировании → резерв 200K</li><li>Конкуренция в премиум-сегменте → уникальное УТП</li></ul>
+        </div>
+    </div>
+
+    <!-- 19. ИНВЕСТИЦИОННАЯ ПРИВЛЕКАТЕЛЬНОСТЬ -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Инвестиционная привлекательность</h2>
+            <div class="grid-2">
+                <div class="stat-card"><div class="stat-number">18–22</div>месяца окупаемость</div>
+                <div class="stat-card"><div class="stat-number">4x</div>ROI за 3 года</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 20. СТРАТЕГИЯ РОСТА НА 3 ГОДА -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Стратегия роста на 3 года</h2>
+            <div class="grid-3">
+                <div class="stat-card"><strong>1 ГОД</strong><br>100 студентов, бренд</div>
+                <div class="stat-card"><strong>2 ГОД</strong><br>Онлайн-платформа, прибыль</div>
+                <div class="stat-card"><strong>3 ГОД</strong><br>Второй филиал, прибыль 700-900K/мес</div>
+            </div>
+            <div class="quote" style="text-align:center; margin-top:24px;">
+                🌍 <strong>Global Speak Premium</strong> — старт 1 800 000 сом, окупаемость 18-22 месяца, потенциал масштабирования в сеть.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- СРАВНЕНИЕ -->
+<div class="slide">
+    <div class="slide-content">
+        <h2>⚖️ Сравнение сценариев для инвестора</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Параметр</th><th>Экономичный</th><th>Premium</th></tr></thead>
+                <tbody>
+                    <tr><td>Стартовые инвестиции</td><td><strong>700 000 сом</strong></td><td><strong>1 800 000 сом</strong></td></tr>
+                    <tr><td>Ежемесячные расходы</td><td>~270 000 сом</td><td>~600 000 сом</td></tr>
+                    <tr><td>Средний чек</td><td>3 500 сом</td><td>5 500 сом</td></tr>
+                    <tr><td>Студентов для окупаемости</td><td>65</td><td>98</td></tr>
+                    <tr><td>Окупаемость</td><td><strong>14–16 месяцев</strong></td><td><strong>18–22 месяца</strong></td></tr>
+                    <tr><td>Прибыль Year 3</td><td>300-400 тыс/мес</td><td>700-900 тыс/мес</td></tr>
+                    <tr><td>Для кого</td><td>Bootstrapping, частный инвестор</td><td>Институциональный инвестор</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="quote" style="margin-top:20px; text-align:center;">
+            💡 <strong>Вывод:</strong> Эконом — быстрая окупаемость и низкий порог входа.<br>
+            Premium — большая прибыль и масштаб.
+        </div>
+    </div>
+</div>
+
+<script>
+    const economyBtn = document.querySelector('.scenario-btn.economy');
+    const premiumBtn = document.querySelector('.scenario-btn.premium');
+    const economyDiv = document.getElementById('scenario-economy');
+    const premiumDiv = document.getElementById('scenario-premium');
+
+    function setActiveScenario(scenario) {
+        economyBtn.classList.remove('active');
+        premiumBtn.classList.remove('active');
+        if (scenario === 'economy') {
+            economyBtn.classList.add('active');
+            economyDiv.classList.add('active');
+            premiumDiv.classList.remove('active');
+        } else {
+            premiumBtn.classList.add('active');
+            premiumDiv.classList.add('active');
+            economyDiv.classList.remove('active');
+        }
+    }
+
+    economyBtn.addEventListener('click', () => setActiveScenario('economy'));
+    premiumBtn.addEventListener('click', () => setActiveScenario('premium'));
+</script>
+
+</body>
+</html>
